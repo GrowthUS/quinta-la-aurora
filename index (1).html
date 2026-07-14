@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Quinta la Aurora — Baños de Agua Santa</title>
+<meta name="description" content="Hotel Quinta la Aurora en Baños de Agua Santa. Habitaciones cómodas, Wi-Fi gratis y la mejor ubicación para disfrutar de la aventura y naturaleza de Baños. Reserva directa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1f3d2f;
+    --green:#2d5a43;
+    --green-light:#4a7c5f;
+    --cream:#f8f5ee;
+    --sand:#e8dfce;
+    --gold:#c19a5b;
+    --text:#2b2b28;
+    --text-soft:#6b6b60;
+    --white:#ffffff;
+    --font-display:'Cormorant Garamond', Georgia, serif;
+    --font-body:'Jost', -apple-system, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--text);
+    background:var(--cream);
+    line-height:1.7;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;}
+
+  /* ---- NAV ---- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 6%;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  nav.scrolled{
+    background:var(--cream);
+    padding:14px 6%;
+    box-shadow:0 4px 24px -12px rgba(0,0,0,.25);
+  }
+  .nav-logo{
+    font-family:var(--font-display);
+    font-size:24px;font-weight:700;
+    color:var(--white);
+    transition:color .4s ease;
+    letter-spacing:.02em;
+  }
+  .nav-logo span{color:var(--gold);}
+  nav.scrolled .nav-logo{color:var(--green-deep);}
+  .nav-links{display:flex;align-items:center;}
+  .nav-links a{
+    color:var(--white);text-decoration:none;font-size:14px;
+    font-weight:400;letter-spacing:.04em;
+    margin-left:34px;
+    transition:color .3s ease;
+  }
+  nav.scrolled .nav-links a{color:var(--text);}
+  .nav-links a:hover{color:var(--gold);}
+  nav.scrolled .nav-links a:hover{color:var(--green);}
+  .nav-cta{
+    background:var(--gold);color:var(--white) !important;
+    padding:10px 22px;border-radius:2px;
+    font-weight:500;
+  }
+  .nav-cta:hover{background:var(--green);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .nav-toggle span{width:26px;height:2px;background:var(--white);transition:.3s;}
+  nav.scrolled .nav-toggle span{background:var(--green-deep);}
+
+  /* ---- HERO ---- */
+  .hero{
+    height:100vh;min-height:600px;
+    background:linear-gradient(rgba(31,61,47,.45), rgba(31,61,47,.55)), url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1600&q=80'), linear-gradient(135deg, #2d5a43, #1f3d2f);
+    background-size:cover, cover, cover;
+    background-position:center, center, center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;color:var(--white);padding:0 20px;position:relative;
+  }
+  .hero-badge{
+    font-size:13px;letter-spacing:.3em;text-transform:uppercase;
+    margin-bottom:24px;opacity:.9;font-weight:400;
+  }
+  .hero h1{font-size:clamp(42px,7vw,88px);margin-bottom:20px;font-weight:600;text-shadow:0 2px 30px rgba(0,0,0,.3);}
+  .hero p{font-size:clamp(16px,2vw,20px);max-width:600px;margin-bottom:38px;font-weight:300;opacity:.95;}
+  .hero-rating{
+    display:flex;align-items:center;gap:8px;margin-bottom:34px;
+    font-size:15px;letter-spacing:.05em;
+  }
+  .hero-rating .stars{color:var(--gold);letter-spacing:2px;}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+  .btn-primary{
+    background:var(--gold);color:var(--white);text-decoration:none;
+    padding:16px 38px;border-radius:2px;font-weight:500;font-size:15px;
+    letter-spacing:.04em;transition:.3s;border:1px solid var(--gold);
+  }
+  .btn-primary:hover{background:transparent;border-color:var(--white);}
+  .btn-ghost{
+    background:transparent;color:var(--white);text-decoration:none;
+    padding:16px 38px;border-radius:2px;font-weight:500;font-size:15px;
+    letter-spacing:.04em;transition:.3s;border:1px solid rgba(255,255,255,.6);
+  }
+  .btn-ghost:hover{background:var(--white);color:var(--green-deep);}
+
+  /* ---- SECTIONS ---- */
+  section{padding:100px 6%;}
+  .section-label{
+    text-align:center;color:var(--gold);
+    font-size:13px;letter-spacing:.28em;text-transform:uppercase;
+    margin-bottom:14px;font-weight:500;
+  }
+  .section-title{
+    text-align:center;font-size:clamp(32px,4.5vw,52px);
+    color:var(--green-deep);margin-bottom:20px;
+  }
+  .section-intro{
+    text-align:center;max-width:640px;margin:0 auto 60px;
+    color:var(--text-soft);font-size:17px;
+  }
+
+  /* ---- ABOUT ---- */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;background:var(--white);}
+  .about-img{
+    height:520px;border-radius:4px;
+    background:url('https://images.unsplash.com/photo-1596436889106-be35e843f974?w=900&q=80'), linear-gradient(135deg, #4a7c5f, #1f3d2f);
+    background-size:cover, cover;background-position:center, center;
+    box-shadow:0 30px 60px -30px rgba(31,61,47,.5);
+  }
+  .about-content .section-label,.about-content .section-title,.about-content .section-intro{text-align:left;margin-left:0;}
+  .about-content .section-title{margin-bottom:24px;}
+  .about-content p{color:var(--text-soft);margin-bottom:20px;font-size:16px;}
+  .about-features{display:flex;gap:36px;margin-top:30px;}
+  .about-feature{text-align:center;}
+  .about-feature .num{font-family:var(--font-display);font-size:40px;color:var(--gold);font-weight:600;}
+  .about-feature .lbl{font-size:13px;color:var(--text-soft);letter-spacing:.05em;}
+
+  /* ---- ROOMS ---- */
+  .rooms{background:var(--cream);}
+  .room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:34px;max-width:1100px;margin:0 auto;}
+  .room-card{
+    background:var(--white);border-radius:4px;overflow:hidden;
+    box-shadow:0 20px 50px -30px rgba(0,0,0,.35);transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .room-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45);}
+  .room-img{height:250px;background-size:cover;background-position:center;}
+  .room-img.r1{background-image:url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80'), linear-gradient(135deg,#5a7c6a,#2d5a43);background-size:cover,cover;background-position:center,center;}
+  .room-img.r2{background-image:url('https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80'), linear-gradient(135deg,#6b8578,#3a5f4d);background-size:cover,cover;background-position:center,center;}
+  .room-body{padding:30px;}
+  .room-body h3{font-size:26px;color:var(--green-deep);margin-bottom:8px;}
+  .room-cap{font-size:13px;color:var(--gold);letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px;}
+  .room-desc{color:var(--text-soft);font-size:15px;margin-bottom:20px;}
+  .room-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--sand);padding-top:18px;}
+  .room-price{font-family:var(--font-display);font-size:32px;color:var(--green-deep);font-weight:600;}
+  .room-price small{font-size:14px;color:var(--text-soft);font-family:var(--font-body);}
+  .room-book{background:var(--green);color:var(--white);text-decoration:none;padding:10px 22px;border-radius:2px;font-size:14px;transition:.3s;}
+  .room-book:hover{background:var(--gold);}
+  .btn-rooms{
+    display:inline-block;border:1px solid var(--green);color:var(--green-deep);
+    text-decoration:none;padding:15px 40px;border-radius:2px;font-size:14px;
+    letter-spacing:.06em;transition:.3s;
+  }
+  .btn-rooms:hover{background:var(--green-deep);color:var(--white);border-color:var(--green-deep);}
+
+  /* ---- SERVICES ---- */
+  .services{background:var(--green-deep);color:var(--white);}
+  .services .section-title{color:var(--white);}
+  .services .section-label{color:var(--gold);}
+  .service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;max-width:1000px;margin:0 auto;}
+  .service{text-align:center;}
+  .service-icon{width:64px;height:64px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold);border-radius:50%;}
+  .service-icon svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.5;}
+  .service h3{font-size:22px;margin-bottom:8px;font-weight:500;}
+  .service p{font-size:14px;opacity:.8;font-weight:300;}
+
+  /* ---- BAÑOS / EXPLORE ---- */
+  .explore{background:var(--white);}
+  .explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;max-width:1100px;margin:0 auto;}
+  .explore-card{position:relative;display:block;height:340px;border-radius:4px;overflow:hidden;cursor:pointer;text-decoration:none;color:inherit;}
+  .explore-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .explore-card:hover img{transform:scale(1.08);}
+  .explore-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(transparent 40%, rgba(31,61,47,.85));
+    display:flex;flex-direction:column;justify-content:flex-end;padding:26px;color:var(--white);
+  }
+  .explore-overlay h3{font-size:24px;margin-bottom:6px;}
+  .explore-overlay p{font-size:13px;opacity:.9;font-weight:300;}
+
+  /* ---- TESTIMONIALS ---- */
+  .testimonials{background:var(--cream);}
+  .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;max-width:1100px;margin:0 auto;}
+  .test-card{background:var(--white);border-radius:6px;padding:34px;box-shadow:0 20px 50px -34px rgba(0,0,0,.3);}
+  .test-stars{color:var(--gold);letter-spacing:2px;margin-bottom:16px;font-size:16px;}
+  .test-text{color:var(--text);font-size:16px;font-style:italic;margin-bottom:20px;line-height:1.7;}
+  .test-author{font-weight:500;color:var(--green-deep);font-size:14px;}
+  .test-source{color:var(--text-soft);font-size:12px;}
+
+  /* ---- BOOKING / CONTACT ---- */
+  .booking{
+    background:linear-gradient(rgba(31,61,47,.88), rgba(31,61,47,.92)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80'), linear-gradient(135deg,#2d5a43,#1f3d2f);background-size:cover,cover,cover;background-position:center,center,center;background-attachment:fixed,fixed,scroll;
+    color:var(--white);text-align:center;
+  }
+  .booking .section-title{color:var(--white);}
+  .booking .section-label{color:var(--gold);}
+  .booking-intro{max-width:560px;margin:0 auto 40px;opacity:.9;}
+  .booking-card{
+    background:rgba(255,255,255,.08);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.2);border-radius:6px;
+    max-width:560px;margin:0 auto;padding:44px 40px;
+  }
+  .booking-card h3{font-size:28px;margin-bottom:10px;}
+  .booking-card p{font-size:15px;opacity:.85;margin-bottom:28px;font-weight:300;}
+  .contact-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;font-size:16px;}
+  .contact-row svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.6;}
+  .btn-whatsapp{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#25a35a;color:var(--white);text-decoration:none;
+    padding:16px 40px;border-radius:2px;font-size:16px;font-weight:500;
+    margin-top:20px;transition:.3s;
+  }
+  .btn-whatsapp:hover{background:#1f8c4c;transform:translateY(-2px);}
+  .btn-whatsapp svg{width:22px;height:22px;fill:var(--white);}
+  .booking-note{margin-top:24px;font-size:13px;opacity:.75;font-weight:300;}
+
+  /* ---- FOOTER ---- */
+  footer{background:var(--green-deep);color:var(--white);padding:60px 6% 30px;text-align:center;border-top:1px solid rgba(255,255,255,.1);}
+  .footer-logo{font-family:var(--font-display);font-size:30px;font-weight:700;margin-bottom:14px;}
+  .footer-logo span{color:var(--gold);}
+  .footer-info{opacity:.8;font-size:14px;margin-bottom:8px;font-weight:300;}
+  .footer-divider{width:60px;height:1px;background:var(--gold);margin:26px auto;}
+  .footer-copy{opacity:.6;font-size:12px;font-weight:300;}
+  .footer-credit{opacity:.5;font-size:11px;margin-top:8px;font-weight:300;}
+
+  /* ---- WhatsApp float ---- */
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:900;
+    width:58px;height:58px;background:#25a35a;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px -6px rgba(37,163,90,.6);transition:transform .3s ease;
+  }
+  .wa-float:hover{transform:scale(1.1);}
+  .wa-float svg{width:32px;height:32px;fill:var(--white);}
+
+  /* ---- Reveal animation ---- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ---- Responsive ---- */
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed;top:0;right:-100%;height:100vh;width:70%;
+      background:var(--cream);flex-direction:column;justify-content:center;
+      transition:right .4s ease;box-shadow:-10px 0 40px -20px rgba(0,0,0,.4);
+    }
+    .nav-links.open{right:0;}
+    .nav-links a{color:var(--text) !important;font-size:18px;margin:15px 0;}
+    .nav-toggle{display:flex;}
+    .about{grid-template-columns:1fr;gap:40px;}
+    .about-img{height:360px;}
+    section{padding:70px 6%;}
+    .booking{background-attachment:scroll;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Quinta <span>la Aurora</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="habitaciones.html">Habitaciones</a>
+    <a href="#servicios">Servicios</a>
+    <a href="actividades.html">Baños</a>
+    <a href="#reservar" class="nav-cta">Reservar</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <div class="hero-badge">Baños de Agua Santa · Ecuador</div>
+  <h1>Hotel Quinta la Aurora</h1>
+  <div class="hero-rating">
+    <span class="stars">★★★★★</span>
+    <span>4.7 · 32 opiniones de huéspedes</span>
+  </div>
+  <p>Un acogedor refugio rústico a cinco minutos del centro de Baños. Descansa entre jardines y montañas, con la calidez de un hotel familiar.</p>
+  <div class="hero-btns">
+    <a href="#reservar" class="btn-primary">Reservar ahora</a>
+    <a href="habitaciones.html" class="btn-ghost">Ver habitaciones</a>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="about-img reveal"></div>
+  <div class="about-content reveal">
+    <div class="section-label">Bienvenidos</div>
+    <h2 class="section-title">Un refugio rústico<br>con alma acogedora</h2>
+    <p>El Rústic Hotel Quinta la Aurora combina el encanto de lo rústico con el confort moderno, en un ambiente cálido y tranquilo a solo cinco minutos del centro de Baños de Agua Santa.</p>
+    <p>Nuestros huéspedes destacan una y otra vez la atención personal y familiar, los desayunos caseros —diferentes cada día— y la tranquilidad de nuestro jardín. Aquí no eres un huésped más: eres parte de la casa.</p>
+    <div class="about-features">
+      <div class="about-feature">
+        <div class="num">9.3</div>
+        <div class="lbl">Personal</div>
+      </div>
+      <div class="about-feature">
+        <div class="num">9.1</div>
+        <div class="lbl">Confort</div>
+      </div>
+      <div class="about-feature">
+        <div class="num">4.7</div>
+        <div class="lbl">Calificación</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="habitaciones">
+  <div class="section-label reveal">Alojamiento</div>
+  <h2 class="section-title reveal">Nuestras habitaciones</h2>
+  <p class="section-intro reveal">Seis habitaciones cómodas y luminosas, con TV, baño privado y Wi-Fi de alta velocidad. Algunas con jacuzzi privado para una experiencia especial.</p>
+  <div class="room-grid">
+    <div class="room-card reveal">
+      <div class="room-img r1"></div>
+      <div class="room-body">
+        <h3>Queen con Jacuzzi</h3>
+        <div class="room-cap">Cama queen · 2 personas · jacuzzi privado</div>
+        <p class="room-desc">Nuestra habitación más especial, con bañera de hidromasaje privada para relajarte después de un día de aventura en Baños.</p>
+        <div class="room-foot">
+          <div class="room-price">$55<small> / noche</small></div>
+          <a href="habitaciones.html" class="room-book">Ver detalle</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-img r2"></div>
+      <div class="room-body">
+        <h3>King Deluxe</h3>
+        <div class="room-cap">Cama king · 2 personas</div>
+        <p class="room-desc">Amplia y acogedora, ideal para parejas. Confort moderno con el encanto rústico que caracteriza a la Quinta.</p>
+        <div class="room-foot">
+          <div class="room-price">$43<small> / noche</small></div>
+          <a href="habitaciones.html" class="room-book">Ver detalle</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-img r1"></div>
+      <div class="room-body">
+        <h3>Familiar Superior</h3>
+        <div class="room-cap">Hasta 6 personas · varias camas</div>
+        <p class="room-desc">Perfecta para familias o grupos. Espaciosa y cómoda, para que todos descansen sin renunciar a la privacidad.</p>
+        <div class="room-foot">
+          <div class="room-price">$38<small> / persona</small></div>
+          <a href="habitaciones.html" class="room-book">Ver detalle</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:44px;" class="reveal">
+    <a href="habitaciones.html" class="btn-rooms">Ver las 6 habitaciones</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="section-label reveal">Comodidades</div>
+  <h2 class="section-title reveal">Todo para tu estadía</h2>
+  <div class="service-grid" style="margin-top:40px;">
+    <div class="service reveal">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
+      <h3>Wi-Fi 231 Mbps</h3>
+      <p>Internet de alta velocidad gratis en todo el hotel.</p>
+    </div>
+    <div class="service reveal">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M2 12h20M2 12a10 10 0 0 1 20 0M6 12v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/></svg></div>
+      <h3>Jacuzzi</h3>
+      <p>Bañera de hidromasaje para relajarte por completo.</p>
+    </div>
+    <div class="service reveal">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3"/></svg></div>
+      <h3>Desayuno Variado</h3>
+      <p>Continental, americano o vegetariano, distinto cada día.</p>
+    </div>
+    <div class="service reveal">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <h3>Recepción 24h</h3>
+      <p>Atención en español e inglés a cualquier hora.</p>
+    </div>
+    <div class="service reveal">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01"/></svg></div>
+      <h3>Ubicación Céntrica</h3>
+      <p>A solo 5 minutos del centro de Baños.</p>
+    </div>
+    <div class="service reveal">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 17.5h-6l-2-7 3-3 3 4h3"/></svg></div>
+      <h3>Bicicletas y Tours</h3>
+      <p>Alquiler de bicis y ayuda para reservar excursiones.</p>
+    </div>
+    <div class="service reveal">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M2 22s4-2 10-2 10 2 10 2M4 22V12a8 8 0 0 1 16 0v10M8 12a4 4 0 0 1 8 0"/></svg></div>
+      <h3>Jardín y Chimenea</h3>
+      <p>Espacios comunes para relajarte al aire libre.</p>
+    </div>
+    <div class="service reveal">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M4 6l16 12M20 6L4 18"/></svg></div>
+      <h3>Traslado Aeropuerto</h3>
+      <p>Servicio de transporte disponible (con costo).</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE BAÑOS -->
+<section class="explore" id="banos">
+  <div class="section-label reveal">Descubre</div>
+  <h2 class="section-title reveal">Qué hacer en Baños</h2>
+  <p class="section-intro reveal">Estás a minutos de las mejores atracciones de Baños. Te ayudamos a organizar tus excursiones y tours.</p>
+  <div class="explore-grid">
+    <a href="actividades.html#pailon" class="explore-card reveal">
+      <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=700&q=80" alt="Cascada Pailón del Diablo" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#2d5a43,#1f3d2f)'">
+      <div class="explore-overlay">
+        <h3>Pailón del Diablo</h3>
+        <p>Una de las cascadas más impresionantes del Ecuador.</p>
+      </div>
+    </a>
+    <a href="actividades.html#casa-arbol" class="explore-card reveal">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Casa del Árbol" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#4a7c5f,#2d5a43)'">
+      <div class="explore-overlay">
+        <h3>Casa del Árbol</h3>
+        <p>El famoso columpio del fin del mundo, con vista al volcán.</p>
+      </div>
+    </a>
+    <a href="actividades.html#termas" class="explore-card reveal">
+      <img src="https://images.unsplash.com/photo-1533692328991-08159ff19fca?w=700&q=80" alt="Termas de Baños" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#5a7c8a,#2d5a5a)'">
+      <div class="explore-overlay">
+        <h3>Termas y Basílica</h3>
+        <p>Aguas termales y la Basílica de Nuestra Señora, a 5 min.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label reveal">Opiniones</div>
+  <h2 class="section-title reveal">Lo que dicen nuestros huéspedes</h2>
+  <p class="section-intro reveal">Calificación 8.7/10 en Booking · 4.7 en Google, con lo más alto en atención al huésped.</p>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"La quinta es muy bonita y acogedora, muy bien ubicada. Se llega muy rápido al centro. El desayuno estaba muy rico y muy completo."</p>
+      <div class="test-author">Huésped verificado</div>
+      <div class="test-source">vía Booking.com</div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Luis, el dueño, nos atendió muy bien: nos recomendó restaurantes, tours, reservó las excursiones por nosotros y más. Los desayunos, excelentes."</p>
+      <div class="test-author">Huésped verificado</div>
+      <div class="test-source">vía Booking.com</div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"La tranquilidad del lugar, la pulcritud de las habitaciones y sobre todo el servicio de las personas que están ahí: un 10/10."</p>
+      <div class="test-author">Huésped verificado</div>
+      <div class="test-source">vía Booking.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="reservar">
+  <div class="section-label reveal">Reserva directa</div>
+  <h2 class="section-title reveal">Reserva tu estadía</h2>
+  <p class="booking-intro reveal">Contáctanos directamente y obtén la mejor tarifa, sin intermediarios ni comisiones. Estaremos encantados de recibirte.</p>
+  <div class="booking-card reveal">
+    <h3>Hotel Quinta la Aurora</h3>
+    <p>Escríbenos y te confirmamos disponibilidad al instante</p>
+    <div class="contact-row">
+      <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>096 230 7170</span>
+    </div>
+    <div class="contact-row">
+      <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Antonio Páez y Pablo Arturo Suárez, Baños</span>
+    </div>
+    <div class="contact-row">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+      <span>hotelquintalaaurora@gmail.com</span>
+    </div>
+    <a href="https://wa.me/593962307170?text=Hola,%20me%20gustaría%20consultar%20disponibilidad%20en%20el%20Hotel%20Quinta%20la%20Aurora" class="btn-whatsapp" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+      Reservar por WhatsApp
+    </a>
+    <div class="booking-note">Respuesta rápida · Atención personalizada · Mejor precio garantizado</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Quinta <span>la Aurora</span></div>
+  <div class="footer-info">Antonio Páez y Pablo Arturo Suárez, Baños de Agua Santa · Ecuador</div>
+  <div class="footer-info">096 230 7170 · hotelquintalaaurora@gmail.com</div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">© 2026 Hotel Quinta la Aurora. Todos los derechos reservados.</div>
+  <div class="footer-credit">Sitio web desarrollado por GrowthUS</div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/593962307170?text=Hola,%20me%20gustaría%20consultar%20disponibilidad" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+</a>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Mobile menu
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
