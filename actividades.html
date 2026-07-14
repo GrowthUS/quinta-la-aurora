@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qué hacer en Baños — Hotel Quinta la Aurora</title>
+<meta name="description" content="Guía de las mejores atracciones de Baños de Agua Santa: Pailón del Diablo, Casa del Árbol y Termas de la Virgen. Precios, horarios, ubicación y cómo llegar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1f3d2f;
+    --green:#2d5a43;
+    --green-light:#4a7c5f;
+    --cream:#f8f5ee;
+    --sand:#e8dfce;
+    --gold:#c19a5b;
+    --text:#2b2b28;
+    --text-soft:#6b6b60;
+    --white:#ffffff;
+    --font-display:'Cormorant Garamond', Georgia, serif;
+    --font-body:'Jost', -apple-system, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body);color:var(--text);background:var(--cream);line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;}
+  a{text-decoration:none;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 6%;background:var(--cream);box-shadow:0 4px 24px -12px rgba(0,0,0,.25);
+  }
+  .nav-logo{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--green-deep);letter-spacing:.02em;}
+  .nav-logo span{color:var(--gold);}
+  .nav-links{display:flex;align-items:center;}
+  .nav-links a{color:var(--text);font-size:14px;font-weight:400;letter-spacing:.04em;margin-left:34px;transition:color .3s ease;}
+  .nav-links a:hover{color:var(--green);}
+  .nav-cta{background:var(--gold);color:var(--white) !important;padding:10px 22px;border-radius:2px;font-weight:500;}
+  .nav-cta:hover{background:var(--green);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .nav-toggle span{width:26px;height:2px;background:var(--green-deep);transition:.3s;}
+
+  /* BANNER */
+  .banner{
+    padding:150px 6% 70px;text-align:center;color:var(--white);
+    background:linear-gradient(rgba(31,61,47,.7), rgba(31,61,47,.82)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600&q=80'), linear-gradient(135deg,#2d5a43,#1f3d2f);
+    background-size:cover,cover,cover;background-position:center,center,center;
+  }
+  .banner .crumb{font-size:12px;letter-spacing:.25em;text-transform:uppercase;opacity:.85;margin-bottom:14px;}
+  .banner .crumb a{color:var(--gold);}
+  .banner h1{font-size:clamp(36px,5.5vw,62px);margin-bottom:14px;}
+  .banner p{max-width:640px;margin:0 auto;opacity:.92;font-size:17px;}
+
+  /* QUICK NAV */
+  .quick{background:var(--white);padding:22px 6%;display:flex;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--sand);}
+  .quick a{
+    border:1px solid var(--sand);border-radius:40px;padding:9px 22px;margin:5px 7px;
+    font-size:13.5px;color:var(--text);transition:.3s;
+  }
+  .quick a:hover{background:var(--green-deep);color:var(--white);border-color:var(--green-deep);}
+
+  /* ACTIVITY */
+  .act{max-width:1150px;margin:0 auto;padding:80px 6% 30px;}
+  .act-photo{
+    height:380px;border-radius:6px;background-size:cover;background-position:center;
+    margin-bottom:36px;position:relative;box-shadow:0 26px 60px -40px rgba(0,0,0,.55);
+  }
+  .p-pailon{background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1400&q=80'), linear-gradient(135deg,#3d7a6a,#1f3d3d);background-size:cover,cover;}
+  .p-arbol{background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=80'), linear-gradient(135deg,#4a7c5f,#2d5a43);background-size:cover,cover;}
+  .p-termas{background-image:url('https://images.unsplash.com/photo-1533692328991-08159ff19fca?w=1400&q=80'), linear-gradient(135deg,#5a7c8a,#2d5a5a);background-size:cover,cover;}
+  .act-badge{
+    position:absolute;bottom:22px;left:22px;background:var(--gold);color:var(--white);
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:2px;
+  }
+  .act-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:start;}
+  .act-body h2{font-size:clamp(30px,4vw,44px);color:var(--green-deep);margin-bottom:8px;}
+  .act-kicker{color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px;}
+  .act-body p{color:var(--text-soft);font-size:16px;margin-bottom:18px;}
+  .act-body h3{font-size:22px;color:var(--green-deep);margin:28px 0 12px;}
+  .act-list{list-style:none;}
+  .act-list li{font-size:15px;color:var(--text-soft);padding:6px 0 6px 22px;position:relative;}
+  .act-list li::before{
+    content:"";position:absolute;left:0;top:14px;width:8px;height:5px;
+    border-left:1.5px solid var(--green-light);border-bottom:1.5px solid var(--green-light);transform:rotate(-45deg);
+  }
+  .act-list li strong{color:var(--text);font-weight:500;}
+
+  /* INFO CARD */
+  .info-card{
+    background:var(--white);border-radius:6px;padding:32px 28px;
+    box-shadow:0 22px 55px -40px rgba(0,0,0,.5);border-top:3px solid var(--gold);
+    position:sticky;top:100px;
+  }
+  .info-card h4{
+    font-family:var(--font-body);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin-bottom:20px;
+  }
+  .info-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--sand);}
+  .info-row:last-of-type{border-bottom:none;}
+  .info-row svg{width:18px;height:18px;stroke:var(--green-light);fill:none;stroke-width:1.6;flex-shrink:0;margin-top:4px;}
+  .info-label{font-size:11px;color:var(--text-soft);letter-spacing:.08em;text-transform:uppercase;}
+  .info-value{font-size:14.5px;color:var(--text);font-weight:400;}
+  .btn-map{
+    display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+    background:var(--green-deep);color:var(--white);padding:14px;border-radius:3px;
+    font-size:14px;font-weight:500;margin-top:22px;transition:.3s;
+  }
+  .btn-map:hover{background:var(--gold);}
+  .btn-map svg{width:17px;height:17px;stroke:var(--white);fill:none;stroke-width:1.8;}
+  .info-help{font-size:12px;color:var(--text-soft);text-align:center;margin-top:14px;line-height:1.5;}
+
+  .divider{max-width:1150px;margin:60px auto 0;padding:0 6%;}
+  .divider hr{border:none;border-top:1px solid var(--sand);}
+
+  /* CLOSING */
+  .closing{background:var(--green-deep);color:var(--white);text-align:center;padding:80px 6%;margin-top:70px;}
+  .closing h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px;}
+  .closing p{opacity:.88;max-width:600px;margin:0 auto 30px;}
+  .btn-wa{
+    display:inline-flex;align-items:center;gap:10px;background:#25a35a;color:var(--white);
+    padding:16px 38px;border-radius:2px;font-size:16px;font-weight:500;transition:.3s;
+  }
+  .btn-wa:hover{background:#1f8c4c;transform:translateY(-2px);}
+  .btn-wa svg{width:20px;height:20px;fill:var(--white);}
+
+  .disclaimer{max-width:900px;margin:0 auto;padding:34px 6% 0;text-align:center;font-size:12.5px;color:var(--text-soft);}
+
+  footer{background:#16301f;color:var(--white);padding:44px 6%;text-align:center;}
+  .footer-logo{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:10px;}
+  .footer-logo span{color:var(--gold);}
+  .footer-info{opacity:.8;font-size:13.5px;margin-bottom:6px;font-weight:300;}
+  .footer-copy{opacity:.55;font-size:12px;margin-top:18px;font-weight:300;}
+
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:900;width:58px;height:58px;
+    background:#25a35a;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px -6px rgba(37,163,90,.6);transition:transform .3s ease;
+  }
+  .wa-float:hover{transform:scale(1.1);}
+  .wa-float svg{width:32px;height:32px;fill:var(--white);}
+
+  @media (max-width:900px){
+    .nav-links{
+      position:fixed;top:0;right:-100%;height:100vh;width:70%;background:var(--cream);
+      flex-direction:column;justify-content:center;transition:right .4s ease;
+      box-shadow:-10px 0 40px -20px rgba(0,0,0,.4);
+    }
+    .nav-links.open{right:0;}
+    .nav-links a{font-size:18px;margin:15px 0;}
+    .nav-toggle{display:flex;}
+    .act-grid{grid-template-columns:1fr;gap:34px;}
+    .info-card{position:static;}
+    .act-photo{height:250px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Quinta <span>la Aurora</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Inicio</a>
+    <a href="index.html#nosotros">Nosotros</a>
+    <a href="habitaciones.html">Habitaciones</a>
+    <a href="index.html#servicios">Servicios</a>
+    <a href="actividades.html">Baños</a>
+    <a href="index.html#reservar" class="nav-cta">Reservar</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="banner">
+  <div class="crumb"><a href="index.html">Inicio</a> · Qué hacer en Baños</div>
+  <h1>Qué hacer en Baños</h1>
+  <p>Cascadas, aguas termales y el columpio más famoso del Ecuador, todo a minutos de la Quinta. Te ayudamos a organizar tus excursiones.</p>
+</section>
+
+<div class="quick">
+  <a href="#pailon">Pailón del Diablo</a>
+  <a href="#casa-arbol">Casa del Árbol</a>
+  <a href="#termas">Termas de la Virgen</a>
+</div>
+
+<!-- PAILÓN DEL DIABLO -->
+<section class="act" id="pailon">
+  <div class="act-photo p-pailon"><span class="act-badge">Cascada</span></div>
+  <div class="act-grid">
+    <div class="act-body">
+      <div class="act-kicker">Río Verde · Vía Baños–Puyo</div>
+      <h2>Pailón del Diablo</h2>
+      <p>Una caída de agua de aproximadamente 80 metros formada por el río Verde, considerada una de las cascadas más impresionantes del Ecuador y parte del Geoparque Volcán Tungurahua. Su nombre viene de la forma de las rocas bajo la cascada, en las que muchos ven un rostro.</p>
+      <p>Senderos de piedra, túneles estrechos y un puente colgante te permiten acercarte hasta sentir la fuerza del agua en la cara. Es la excursión favorita de nuestros huéspedes.</p>
+
+      <h3>Qué puedes hacer</h3>
+      <ul class="act-list">
+        <li><strong>Dos accesos distintos:</strong> uno corto de unos 30 minutos de caminata, y otro más largo por la ruta de la Grieta al Cielo.</li>
+        <li><strong>Grieta al Cielo:</strong> una cueva natural que permite caminar detrás de la cascada.</li>
+        <li><strong>Puente colgante</strong> con vistas panorámicas de la caída.</li>
+        <li><strong>Visita nocturna:</strong> desde la tarde la cascada se ilumina con luces.</li>
+        <li><strong>Restaurantes</strong> de comida típica en la parroquia de Río Verde.</li>
+      </ul>
+
+      <h3>Qué llevar</h3>
+      <ul class="act-list">
+        <li>Calzado con buen agarre: los senderos de piedra son resbaladizos.</li>
+        <li>Chaqueta impermeable o poncho: te vas a mojar con la bruma.</li>
+        <li>Bolsa impermeable para el celular y la cámara.</li>
+      </ul>
+    </div>
+
+    <aside class="info-card">
+      <h4>Información práctica</h4>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><div class="info-label">Ubicación</div><div class="info-value">Vía Baños–Puyo, Km 17<br>Parroquia Río Verde</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div><div class="info-label">Distancia</div><div class="info-value">Unos 20–25 min en auto desde Baños</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+        <div><div class="info-label">Horario</div><div class="info-value">Todos los días, desde las 08:00</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v12"/></svg>
+        <div><div class="info-label">Entrada</div><div class="info-value">Desde $2 aprox. según el acceso<br>Parqueadero aparte</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 10h4l3 3v5h-7M5.5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18.5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+        <div><div class="info-label">Cómo llegar</div><div class="info-value">Bus a Puyo, taxi, bicicleta o auto propio</div></div>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Pail%C3%B3n+del+Diablo+R%C3%ADo+Verde+Ba%C3%B1os+Ecuador" class="btn-map" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Ver en Google Maps
+      </a>
+      <div class="info-help">¿Quieres que te ayudemos a organizar la visita? Consúltanos en recepción.</div>
+    </aside>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- CASA DEL ÁRBOL -->
+<section class="act" id="casa-arbol">
+  <div class="act-photo p-arbol"><span class="act-badge">Mirador · Columpio</span></div>
+  <div class="act-grid">
+    <div class="act-body">
+      <div class="act-kicker">Caserío Runtún · 2.660 msnm</div>
+      <h2>Casa del Árbol</h2>
+      <p>Una cabaña de madera construida al filo de la montaña, con el famoso <em>Columpio del Fin del Mundo</em> suspendido sobre el precipicio y vista directa al volcán Tungurahua. Es una de las postales más reconocidas del Ecuador.</p>
+      <p>La historia es local: don Carlos Sánchez la levantó al borde del cerro cuando los habitantes regresaban a Baños tras la evacuación por el volcán. Con el tiempo, la voz se corrió y hoy llegan visitantes de todo el mundo.</p>
+
+      <h3>Qué puedes hacer</h3>
+      <ul class="act-list">
+        <li><strong>Columpio del Fin del Mundo:</strong> la atracción principal, con el valle y el volcán de fondo.</li>
+        <li><strong>Mirador y torre:</strong> vistas panorámicas de Baños y la cordillera.</li>
+        <li><strong>Tirolesa y canopy</strong> (con costo adicional).</li>
+        <li><strong>Senderos</strong> para caminar entre jardines y observar colibríes.</li>
+        <li><strong>Cafetería</strong> con comida típica andina.</li>
+      </ul>
+
+      <h3>Consejo de la casa</h3>
+      <ul class="act-list">
+        <li>Sube temprano en la mañana: hay menos gente y más posibilidades de ver el volcán despejado.</li>
+        <li>Lleva ropa abrigada: arriba la temperatura baja bastante.</li>
+        <li>También se puede llegar caminando desde Baños, pero es una subida exigente de varias horas.</li>
+      </ul>
+    </div>
+
+    <aside class="info-card">
+      <h4>Información práctica</h4>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><div class="info-label">Ubicación</div><div class="info-value">Caserío Santa Rosa de Runtún<br>2.660 m sobre el nivel del mar</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div><div class="info-label">Distancia</div><div class="info-value">Unos 12–14 km · 25–45 min desde Baños</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+        <div><div class="info-label">Horario</div><div class="info-value">Todos los días, 07:00 a 19:00</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v12"/></svg>
+        <div><div class="info-label">Entrada</div><div class="info-value">Alrededor de $1 por persona</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><rect x="1" y="6" width="15" height="12" rx="2"/><path d="M16 10h4l3 3v5h-7M5.5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18.5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+        <div><div class="info-label">Cómo llegar</div><div class="info-value">Bus desde Baños, tour organizado, cuadrón o auto propio</div></div>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Casa+del+Arbol+Runtun+Ba%C3%B1os+Ecuador" class="btn-map" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Ver en Google Maps
+      </a>
+      <div class="info-help">Te indicamos los horarios de bus actualizados en recepción.</div>
+    </aside>
+  </div>
+</section>
+
+<div class="divider"><hr></div>
+
+<!-- TERMAS -->
+<section class="act" id="termas">
+  <div class="act-photo p-termas"><span class="act-badge">Aguas termales</span></div>
+  <div class="act-grid">
+    <div class="act-body">
+      <div class="act-kicker">Centro de Baños · A minutos caminando</div>
+      <h2>Termas de la Virgen</h2>
+      <p>Las aguas termales que le dan nombre a Baños de Agua Santa. El complejo está en pleno centro, justo bajo la caída de la Cascada Cabellera de la Virgen, y sus piscinas de agua sulfatada tienen distintas temperaturas: algunas frías y otras que alcanzan cerca de los 42 °C.</p>
+      <p>Es el plan perfecto para terminar el día después de las cascadas o del columpio. Y como la Quinta está a pocos minutos del centro, puedes ir caminando.</p>
+
+      <h3>Dos experiencias distintas</h3>
+      <ul class="act-list">
+        <li><strong>Balneario Termas de la Virgen:</strong> el clásico, bajo la cascada, ambiente más tradicional y local. Entrada más económica.</li>
+        <li><strong>Piscinas de la Virgen:</strong> el complejo recreacional junto al balneario, con piscina de olas, toboganes, sauna, turco e hidromasaje. Ideal para familias con niños.</li>
+      </ul>
+
+      <h3>Antes de ir</h3>
+      <ul class="act-list">
+        <li>Es <strong>obligatorio el gorro de baño y el traje de baño</strong>. Se alquilan y venden en el mismo lugar.</li>
+        <li>Lleva sandalias con agarre: los pisos son húmedos.</li>
+        <li>Los locales recomiendan alternar duchas frías con las piscinas calientes.</li>
+        <li>Suele llenarse los fines de semana y feriados: entre semana es más tranquilo.</li>
+      </ul>
+    </div>
+
+    <aside class="info-card">
+      <h4>Información práctica</h4>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><div class="info-label">Ubicación</div><div class="info-value">Luis A. Martínez y Manuel Sánchez<br>Bajo la Cascada de la Virgen</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div><div class="info-label">Distancia</div><div class="info-value">En el centro, a pocos minutos del hotel</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+        <div><div class="info-label">Horario</div><div class="info-value">Varía según el complejo y el día. Consúltanos en recepción.</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 .9-3 2s1.3 2 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-3-1.5M12 6v12"/></svg>
+        <div><div class="info-label">Entrada</div><div class="info-value">Balneario desde $4 · Complejo recreacional desde $6 aprox.</div></div>
+      </div>
+      <div class="info-row">
+        <svg viewBox="0 0 24 24"><path d="M9 20l-5.5-5.5a5 5 0 0 1 7-7L12 9l1.5-1.5a5 5 0 0 1 7 7L15 20z"/></svg>
+        <div><div class="info-label">Aguas</div><div class="info-value">Termales sulfatadas, hasta unos 42 °C</div></div>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Termas+de+la+Virgen+Ba%C3%B1os+de+Agua+Santa+Ecuador" class="btn-map" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Ver en Google Maps
+      </a>
+      <div class="info-help">Puedes ir caminando desde la Quinta. Te explicamos la ruta con gusto.</div>
+    </aside>
+  </div>
+</section>
+
+<div class="disclaimer">
+  Precios, horarios y condiciones de las atracciones son referenciales y pueden variar. Te recomendamos confirmarlos con nosotros en recepción antes de salir: con gusto te ayudamos a organizar tu día y a reservar tours.
+</div>
+
+<section class="closing">
+  <h2>¿Listo para venir a Baños?</h2>
+  <p>Reserva tu habitación directamente con nosotros y te ayudamos a armar tu itinerario. Sin intermediarios, al mejor precio.</p>
+  <a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad%20y%20recomendaciones%20de%20actividades%20en%20Ba%C3%B1os" class="btn-wa" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+    Escribir por WhatsApp
+  </a>
+</section>
+
+<footer>
+  <div class="footer-logo">Quinta <span>la Aurora</span></div>
+  <div class="footer-info">Antonio Páez y Pablo Arturo Suárez, Baños de Agua Santa · Ecuador</div>
+  <div class="footer-info">096 230 7170 · hotelquintalaaurora@gmail.com</div>
+  <div class="footer-copy">© 2026 Hotel Quinta la Aurora · Sitio desarrollado por GrowthUS</div>
+</footer>
+
+<a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+</a>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+</body>
+</html>

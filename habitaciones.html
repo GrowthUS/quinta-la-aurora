@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habitaciones — Hotel Quinta la Aurora, Baños</title>
+<meta name="description" content="Conoce las 6 habitaciones del Rústic Hotel Quinta la Aurora en Baños: Queen con jacuzzi, King Deluxe y Familiar Superior. Wi-Fi gratis, baño privado y desayuno incluido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#1f3d2f;
+    --green:#2d5a43;
+    --green-light:#4a7c5f;
+    --cream:#f8f5ee;
+    --sand:#e8dfce;
+    --gold:#c19a5b;
+    --text:#2b2b28;
+    --text-soft:#6b6b60;
+    --white:#ffffff;
+    --font-display:'Cormorant Garamond', Georgia, serif;
+    --font-body:'Jost', -apple-system, Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body);color:var(--text);background:var(--cream);line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;}
+  a{text-decoration:none;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 6%;background:var(--cream);
+    box-shadow:0 4px 24px -12px rgba(0,0,0,.25);
+  }
+  .nav-logo{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--green-deep);letter-spacing:.02em;}
+  .nav-logo span{color:var(--gold);}
+  .nav-links{display:flex;align-items:center;}
+  .nav-links a{color:var(--text);font-size:14px;font-weight:400;letter-spacing:.04em;margin-left:34px;transition:color .3s ease;}
+  .nav-links a:hover{color:var(--green);}
+  .nav-cta{background:var(--gold);color:var(--white) !important;padding:10px 22px;border-radius:2px;font-weight:500;}
+  .nav-cta:hover{background:var(--green);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .nav-toggle span{width:26px;height:2px;background:var(--green-deep);transition:.3s;}
+
+  /* BANNER */
+  .banner{
+    padding:150px 6% 70px;text-align:center;color:var(--white);
+    background:linear-gradient(rgba(31,61,47,.72), rgba(31,61,47,.82)), url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1600&q=80'), linear-gradient(135deg,#2d5a43,#1f3d2f);
+    background-size:cover,cover,cover;background-position:center,center,center;
+  }
+  .banner .crumb{font-size:12px;letter-spacing:.25em;text-transform:uppercase;opacity:.85;margin-bottom:14px;}
+  .banner .crumb a{color:var(--gold);}
+  .banner h1{font-size:clamp(36px,5.5vw,62px);margin-bottom:14px;}
+  .banner p{max-width:620px;margin:0 auto;opacity:.92;font-size:17px;}
+
+  /* INTRO STRIP */
+  .strip{
+    background:var(--white);padding:26px 6%;
+    display:flex;justify-content:center;flex-wrap:wrap;
+    border-bottom:1px solid var(--sand);
+  }
+  .strip-item{text-align:center;margin:0 30px;}
+  .strip-item .n{font-family:var(--font-display);font-size:30px;color:var(--gold);font-weight:600;line-height:1.2;}
+  .strip-item .l{font-size:12px;color:var(--text-soft);letter-spacing:.08em;text-transform:uppercase;}
+
+  /* ROOMS LIST */
+  .rooms-wrap{padding:80px 6%;max-width:1150px;margin:0 auto;}
+  .room{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    background:var(--white);border-radius:6px;overflow:hidden;
+    box-shadow:0 24px 60px -40px rgba(0,0,0,.5);margin-bottom:40px;
+  }
+  .room:nth-child(even) .room-photo{order:2;}
+  .room-photo{min-height:400px;background-size:cover;background-position:center;position:relative;}
+  .r-jacuzzi{background-image:url('https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900&q=80'), linear-gradient(135deg,#5a7c6a,#2d5a43);background-size:cover,cover;}
+  .r-king{background-image:url('https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80'), linear-gradient(135deg,#6b8578,#3a5f4d);background-size:cover,cover;}
+  .r-family{background-image:url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=900&q=80'), linear-gradient(135deg,#7d8f80,#46604f);background-size:cover,cover;}
+  .room-tag{
+    position:absolute;top:20px;left:20px;background:var(--gold);color:var(--white);
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:2px;
+  }
+  .room-info{padding:44px 40px;display:flex;flex-direction:column;justify-content:center;}
+  .room-info h2{font-size:32px;color:var(--green-deep);margin-bottom:6px;}
+  .room-sub{color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;}
+  .room-info p{color:var(--text-soft);font-size:15px;margin-bottom:22px;}
+  .room-feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-bottom:26px;}
+  .room-feats li{font-size:13.5px;color:var(--text);padding-left:20px;position:relative;}
+  .room-feats li::before{
+    content:"";position:absolute;left:0;top:8px;width:8px;height:5px;
+    border-left:1.5px solid var(--green-light);border-bottom:1.5px solid var(--green-light);transform:rotate(-45deg);
+  }
+  .room-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--sand);padding-top:22px;flex-wrap:wrap;gap:14px;}
+  .room-price{font-family:var(--font-display);font-size:34px;color:var(--green-deep);font-weight:600;line-height:1;}
+  .room-price small{font-size:13px;color:var(--text-soft);font-family:var(--font-body);}
+  .btn-wa{
+    display:inline-flex;align-items:center;gap:9px;background:#25a35a;color:var(--white);
+    padding:13px 26px;border-radius:2px;font-size:14px;font-weight:500;transition:.3s;
+  }
+  .btn-wa:hover{background:#1f8c4c;transform:translateY(-2px);}
+  .btn-wa svg{width:18px;height:18px;fill:var(--white);}
+
+  /* NOTE + CTA */
+  .closing{background:var(--green-deep);color:var(--white);text-align:center;padding:80px 6%;}
+  .closing h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px;}
+  .closing p{opacity:.88;max-width:560px;margin:0 auto 30px;}
+  .closing .btn-wa{font-size:16px;padding:16px 38px;}
+
+  footer{background:#16301f;color:var(--white);padding:44px 6%;text-align:center;}
+  .footer-logo{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:10px;}
+  .footer-logo span{color:var(--gold);}
+  .footer-info{opacity:.8;font-size:13.5px;margin-bottom:6px;font-weight:300;}
+  .footer-copy{opacity:.55;font-size:12px;margin-top:18px;font-weight:300;}
+
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:900;width:58px;height:58px;
+    background:#25a35a;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px -6px rgba(37,163,90,.6);transition:transform .3s ease;
+  }
+  .wa-float:hover{transform:scale(1.1);}
+  .wa-float svg{width:32px;height:32px;fill:var(--white);}
+
+  @media (max-width:860px){
+    .nav-links{
+      position:fixed;top:0;right:-100%;height:100vh;width:70%;background:var(--cream);
+      flex-direction:column;justify-content:center;transition:right .4s ease;
+      box-shadow:-10px 0 40px -20px rgba(0,0,0,.4);
+    }
+    .nav-links.open{right:0;}
+    .nav-links a{font-size:18px;margin:15px 0;}
+    .nav-toggle{display:flex;}
+    .room{grid-template-columns:1fr;}
+    .room:nth-child(even) .room-photo{order:0;}
+    .room-photo{min-height:260px;}
+    .room-info{padding:32px 26px;}
+    .strip-item{margin:0 16px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Quinta <span>la Aurora</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Inicio</a>
+    <a href="index.html#nosotros">Nosotros</a>
+    <a href="habitaciones.html">Habitaciones</a>
+    <a href="index.html#servicios">Servicios</a>
+    <a href="actividades.html">Baños</a>
+    <a href="index.html#reservar" class="nav-cta">Reservar</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menú"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="banner">
+  <div class="crumb"><a href="index.html">Inicio</a> · Habitaciones</div>
+  <h1>Nuestras habitaciones</h1>
+  <p>Seis habitaciones con el encanto rústico de la Quinta y el confort que necesitas después de un día de aventura en Baños.</p>
+</section>
+
+<div class="strip">
+  <div class="strip-item"><div class="n">6</div><div class="l">Habitaciones</div></div>
+  <div class="strip-item"><div class="n">3</div><div class="l">Tipos</div></div>
+  <div class="strip-item"><div class="n">231</div><div class="l">Mbps Wi-Fi</div></div>
+  <div class="strip-item"><div class="n">9.1</div><div class="l">Confort</div></div>
+</div>
+
+<div class="rooms-wrap">
+
+  <!-- 1 -->
+  <article class="room">
+    <div class="room-photo r-jacuzzi"><span class="room-tag">Más solicitada</span></div>
+    <div class="room-info">
+      <h2>Queen con Jacuzzi</h2>
+      <div class="room-sub">Habitación 1 · Cama queen · 2 personas</div>
+      <p>Nuestra habitación más especial: bañera de hidromasaje privada para relajar el cuerpo después de caminar por las cascadas.</p>
+      <ul class="room-feats">
+        <li>Jacuzzi privado</li>
+        <li>Cama queen</li>
+        <li>Baño privado</li>
+        <li>TV pantalla plana</li>
+        <li>Wi-Fi 231 Mbps</li>
+        <li>Desayuno incluido</li>
+      </ul>
+      <div class="room-bottom">
+        <div class="room-price">$55<small> / noche</small></div>
+        <a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad%20de%20la%20habitación%20Queen%20con%20Jacuzzi" class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+          Consultar
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="room">
+    <div class="room-photo r-jacuzzi"></div>
+    <div class="room-info">
+      <h2>Queen con Jacuzzi</h2>
+      <div class="room-sub">Habitación 2 · Cama queen · 2 personas</div>
+      <p>Misma comodidad y jacuzzi privado, en un rincón tranquilo de la Quinta. Ideal para parejas que buscan desconectar.</p>
+      <ul class="room-feats">
+        <li>Jacuzzi privado</li>
+        <li>Cama queen</li>
+        <li>Baño privado</li>
+        <li>Artículos de aseo</li>
+        <li>Wi-Fi 231 Mbps</li>
+        <li>Desayuno incluido</li>
+      </ul>
+      <div class="room-bottom">
+        <div class="room-price">$55<small> / noche</small></div>
+        <a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad%20de%20la%20habitación%20Queen%20con%20Jacuzzi" class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+          Consultar
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="room">
+    <div class="room-photo r-king"></div>
+    <div class="room-info">
+      <h2>King Deluxe</h2>
+      <div class="room-sub">Habitación 3 · Cama king · 2 personas</div>
+      <p>Amplia y luminosa, con cama king size. El equilibrio perfecto entre el carácter rústico de la casa y el confort moderno.</p>
+      <ul class="room-feats">
+        <li>Cama king size</li>
+        <li>Baño privado</li>
+        <li>TV pantalla plana</li>
+        <li>Secador de pelo</li>
+        <li>Wi-Fi 231 Mbps</li>
+        <li>Desayuno incluido</li>
+      </ul>
+      <div class="room-bottom">
+        <div class="room-price">$43<small> / noche</small></div>
+        <a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad%20de%20la%20habitación%20King%20Deluxe" class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+          Consultar
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="room">
+    <div class="room-photo r-king"></div>
+    <div class="room-info">
+      <h2>King Deluxe</h2>
+      <div class="room-sub">Habitación 4 · Cama king · 2 personas</div>
+      <p>Con patio y zona de estar, para quienes disfrutan de un café tranquilo mirando el jardín antes de salir a explorar.</p>
+      <ul class="room-feats">
+        <li>Cama king size</li>
+        <li>Patio y sofá</li>
+        <li>Baño privado</li>
+        <li>TV pantalla plana</li>
+        <li>Wi-Fi 231 Mbps</li>
+        <li>Desayuno incluido</li>
+      </ul>
+      <div class="room-bottom">
+        <div class="room-price">$43<small> / noche</small></div>
+        <a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad%20de%20la%20habitación%20King%20Deluxe" class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+          Consultar
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="room">
+    <div class="room-photo r-family"><span class="room-tag">Ideal para grupos</span></div>
+    <div class="room-info">
+      <h2>Familiar Superior</h2>
+      <div class="room-sub">Habitación 5 · Hasta 6 personas</div>
+      <p>Nuestra habitación más amplia, con varias camas king. Pensada para que la familia o el grupo de amigos descanse junto sin sacrificar espacio.</p>
+      <ul class="room-feats">
+        <li>Hasta 6 adultos</li>
+        <li>Varias camas king</li>
+        <li>Baño privado</li>
+        <li>TV pantalla plana</li>
+        <li>Wi-Fi 231 Mbps</li>
+        <li>Desayuno incluido</li>
+      </ul>
+      <div class="room-bottom">
+        <div class="room-price">$38<small> / persona</small></div>
+        <a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad%20de%20la%20habitación%20Familiar%20Superior" class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+          Consultar
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="room">
+    <div class="room-photo r-family"></div>
+    <div class="room-info">
+      <h2>Familiar Superior</h2>
+      <div class="room-sub">Habitación 6 · Hasta 6 personas</div>
+      <p>Espaciosa y cálida, con zona de estar y vista al jardín. La favorita de las familias que llegan a Baños con niños.</p>
+      <ul class="room-feats">
+        <li>Hasta 6 adultos</li>
+        <li>Varias camas king</li>
+        <li>Sofá y patio</li>
+        <li>Baño privado</li>
+        <li>Wi-Fi 231 Mbps</li>
+        <li>Desayuno incluido</li>
+      </ul>
+      <div class="room-bottom">
+        <div class="room-price">$38<small> / persona</small></div>
+        <a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad%20de%20la%20habitación%20Familiar%20Superior" class="btn-wa" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+          Consultar
+        </a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<section class="closing">
+  <h2>Reserva directo con nosotros</h2>
+  <p>Escríbenos por WhatsApp y consulta disponibilidad al mejor precio, sin intermediarios ni comisiones. Te respondemos personalmente.</p>
+  <a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad%20en%20el%20Hotel%20Quinta%20la%20Aurora" class="btn-wa" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+    Escribir por WhatsApp
+  </a>
+</section>
+
+<footer>
+  <div class="footer-logo">Quinta <span>la Aurora</span></div>
+  <div class="footer-info">Antonio Páez y Pablo Arturo Suárez, Baños de Agua Santa · Ecuador</div>
+  <div class="footer-info">096 230 7170 · hotelquintalaaurora@gmail.com</div>
+  <div class="footer-copy">© 2026 Hotel Quinta la Aurora · Sitio desarrollado por GrowthUS</div>
+</footer>
+
+<a href="https://wa.me/593962307170?text=Hola,%20quisiera%20consultar%20disponibilidad" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.8 2.8 0 0 0 6 9.3a4.9 4.9 0 0 0 1 2.6 11.3 11.3 0 0 0 4.3 3.8c.6.3 1.1.4 1.5.5a3.5 3.5 0 0 0 1.6.1 2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.1-.4-.2z"/></svg>
+</a>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+</body>
+</html>
